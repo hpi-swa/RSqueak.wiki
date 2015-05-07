@@ -11,6 +11,12 @@
 - monticello prims
 - display host window
 - some of the primitives that are having "Optional." in their comment
+- primitiveDirectoryEntry with `primLookupEntryIn:name:` (didn't closely look at it yet)
+
+# Prims we can't simulate
+
+- FilePlugin (primitiveDirectoryDelete, primitiveDirectoryCreate)
+- Sockets
 
 # Finding optional primitives
 
