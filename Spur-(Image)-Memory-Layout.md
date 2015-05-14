@@ -1,4 +1,4 @@
-Since Spur is not only the new object header and image format, but also the new memory manager, some additional memory constraints come with it.
+Since Spur is not only the new object header and image format, but also the new memory manager in Cog, some additional memory constraints come with it.
 
 The first objects in the heap (at "oldSpaceStart" and thus the first ones in the image) are nil, false and true. Aftert those, comes the "freeListObj" and after that the "hiddenRootsObj". 
 
