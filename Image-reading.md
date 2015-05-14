@@ -22,4 +22,6 @@ In step 2 the new header formats apply.
 
 The new header format uses an indirection of class indexes, which are the same as classes' hash bits, instead of a direct pointer to the class. A suitable place must be found to recreate the class table (id/hash -> class) during Image reading, regardless of whether we also want to have this indirection in the RSqueakVM. In the current V3 reading code, the class reference is extracted (trivially) in step 4 and needed in step 7.
 
+Some objects can have 31 in their class index bits. This is the classIsItselfIndexPun and means that this object is its own class (sounds like ProtoObject). (SpurMemoryManager>>fetchClassOfNonImm:)
+
 Step 3 will be unnecessary as there are not compact classes in Spur and that array in the special objects will be empty.
