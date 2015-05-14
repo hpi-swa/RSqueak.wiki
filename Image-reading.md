@@ -20,8 +20,8 @@ Also new tag bits for immediate characters must be respected.
 
 In step 2 the new header formats apply.
 
-The new header format uses an indirection of class indexes, which are the same as classes' hash bits, instead of a direct pointer to the class. A suitable place must be found to recreate the class table (id/hash -> class) during Image reading, regardless of whether we also want to have this indirection in the RSqueakVM. In the current V3 reading code, the class reference is extracted (trivially) in step 4 and needed in step 7.
+The new header format uses an indirection of class indexes, which are the same as classes' hash bits, instead of a direct pointer to the class. A suitable place must be found to recreate the class table (id/hash -> class) during Image reading, regardless of whether we also want to have this indirection in the RSqueakVM. In the current V3 reading code, the class reference is extracted (trivially) in step 4 and needed in step 7. Since the class table seems to be part of the image (see [[Spur (Image) Memory Layout]]), this might be a simple task.
 
-Some objects can have 31 in their class index bits. This is the classIsItselfIndexPun and means that this object is its own class (sounds like ProtoObject). (SpurMemoryManager>>fetchClassOfNonImm:)
+Some objects can have 31 in their class index bits. This is the classIsItselfIndexPun and means that this object is its own class (sounds like ProtoObject). (SpurMemoryManager>>fetchClassOfNonImm:) There are more such puns and their purpose is to have their objects omitted from allInstances etc. For example, the arrays making up the class table have arrayClassIndexPun (16) in their class index bits.
 
 Step 3 will be unnecessary as there are not compact classes in Spur and that array in the special objects will be empty.
