@@ -4,7 +4,7 @@ in class spyvm.squeakimage.ImageReader...
 
 1. read image header into attributes of self
 2. read image body into a list of chunks (spyvm.squeakimage.ImageChunk), one for each object in the image
-3. build compact classes in self.compactclasses from self.chunks[self.specialobjectspointer].data[COMPACT_CLASS_ARR] (the Smalltalk Array of compact classes)
+3. build compact classes in self.compactclasses from `self.chunks[self.specialobjectspointer].data[COMPACT_CLASS_ARR]` (the Smalltalk Array of compact classes)
 4. initialize chunks as GenericObjects (g_objects), resolving pointers to other chunks
 5. initialize self.special_g_objects with existing special objects
 6. build empty wrapped objects (w_objects) for self.chunks and self.special_w_objects
