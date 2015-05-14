@@ -8,7 +8,7 @@ in class spyvm.squeakimage.ImageReader...
 4. initialize chunks as GenericObjects (g_objects), resolving pointers to other chunks
 5. initialize self.special_g_objects with existing special objects
 6. build empty wrapped objects (w_objects) for self.chunks and self.special_w_objects
-7. run RSqueakVM object model specific initialization (e.g. choose storage strategy)
+7. run RSqueakVM object model specific initialization (e.g. choose storage strategy, method `fillin`)
 8. populate space.objtable (dictionary of objects relevant for the VM)
 
 ## Changes for Spur
@@ -20,6 +20,6 @@ Also new tag bits for immediate characters must be respected.
 
 In step 2 the new header formats apply.
 
-The new header format uses an indirection of class indexes, which are the same as classes' hash bits, instead of a direct pointer to the class. A suitable place must be found to recreate the class table (id/hash -> class) during Image reading, regardless of whether we also want to have this indirection in the RSqueakVM.
+The new header format uses an indirection of class indexes, which are the same as classes' hash bits, instead of a direct pointer to the class. A suitable place must be found to recreate the class table (id/hash -> class) during Image reading, regardless of whether we also want to have this indirection in the RSqueakVM. In the current V3 reading code, the class reference is extracted (trivially) in step 4 and needed in step 7.
 
 Step 3 will be unnecessary as there are not compact classes in Spur and that array in the special objects will be empty.
