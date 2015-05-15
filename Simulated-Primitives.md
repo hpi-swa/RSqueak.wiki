@@ -6,8 +6,9 @@
 
 # Prims we could simulate
 
+- `snapshotPrimitive`: 97 
+- `snapshotEmbeddedPrimitive`: 247
 - imageName:
-- save image prims
 - monticello prims
 - display host window
 - some of the primitives that are having "Optional." in their comment
