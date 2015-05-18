@@ -18,3 +18,19 @@ isRSqueak
 	< primitive: 'isRSqueak' module: 'VMDebugging' >
 	^ false
 ```
+
+## Fix Debugger
+The debugger is broken at the moment, because of issues with weak dictionary. Use this workaround for the moment.
+```smalltalk
+DebuggerMethodMap class>>voidMapCache
+
+	self protected: [ 
+		MapCache := IdentityDictionary new.
+		MapCacheEntries := 16 ]
+```
+Then initialize classes again.
+```smalltalk
+DebuggerMethodMap cleanUp.
+DebuggerMethodMapForBlueBookMethods cleanUp.
+DebuggerMethodMapForClosureCompiledMethods cleanUp.
+```
