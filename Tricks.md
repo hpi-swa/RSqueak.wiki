@@ -2,6 +2,8 @@
 
 1. Get constant selector name in VM as Smalltalk symbol: add to `Constants.SIMULATION_SELECTORS` and a field with that name will be available in object space
 2. Build with a different GC and no JIT: `python .build/build.py -O2 --gc=generation`
+3. Run in interpreted mode with pypy: `PYTHONPATH=pypy:rsdl pypy targetrsqueak.py -t images/Squeak4.6-vmmaker.1.image`
+4. Set break point for interpreted mode: `import pdb; pdb.set_trace()`
 
 ## Build GDB-debuggable binary
 1. Look for this line at the end of the build process: `[translation:info] written: /var/folders/c_/77lk4k657w5gzk7mfckmll6c0000gn/T/usession-default-129/testing_1/testing_1.c`
