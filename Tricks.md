@@ -19,6 +19,8 @@ isRSqueak
 	^ false
 ```
 
+2. To test the mini.image in a different VM, use Squeak 4.2.5 (Mac), 4.4.7 or 3.3.7 (Unix)
+
 ## Fix Debugger
 The debugger is broken at the moment, because of issues with weak dictionary. Use this workaround for the moment.
 ```smalltalk
