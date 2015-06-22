@@ -39,13 +39,9 @@ BitBlt>>simulatePrimitive: aString args: args
 	^InterpreterProxy new primitiveFailFor: 255.
 
 SmalltalkImage>>simulatePrimitive: aPrimitive args: args
-	"simulate primitives in RSqueak"
-	"IMAGE_NAME"
-	aPrimitive = 121 ifTrue: [ ^self getSystemAttribute: 1].
-	^InterpreterProxy new metaPrimFailed: 255.
-
-SmalltalkImage>>simulatePrimitive: aPrimitive args: args
     "simulate primitives in RSqueak"
+    "IMAGE_NAME"
+    aPrimitive = 121 ifTrue: [ ^self getSystemAttribute: 1].
     "SNAPSHOT"
     aPrimitive = 97 ifTrue: [ ^SystemTracer2 writeImage: Smalltalk imageName ].
     "SNAPSHOT_EMBEDDED"
