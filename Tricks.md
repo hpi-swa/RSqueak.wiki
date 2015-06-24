@@ -7,7 +7,7 @@
 
 ## Build GDB-debuggable binary
 1. Look for this line at the end of the build process: `[translation:info] written: /var/folders/c_/77lk4k657w5gzk7mfckmll6c0000gn/T/usession-default-129/testing_1/testing_1.c`
-2. Change Makefile and add flag `-arch i386` to `DEBUG_FLAGS`
+2. Change Makefile and add flag `-arch i386` to `DEBUGFLAGS`
 3. Run `make clean` and `make debug -j8` (8 cores)
 4. Run VM: `sudo gdb --args ./rsqueak images/Squeak4.6-vmmaker.1.image`
 
