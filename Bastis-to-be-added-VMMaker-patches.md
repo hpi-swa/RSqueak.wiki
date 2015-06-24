@@ -38,13 +38,21 @@ BitBlt>>simulatePrimitive: aString args: args
 	aString = 'primitiveWarpBits' ifTrue: [ ^self warpBitsSimulated: (args at: 1) sourceMap: (args at: 2) ].
 	^InterpreterProxy new primitiveFailFor: 255.
 
-SmalltalkImage>>simulatePrimitive: aPrimitive args: args
-    "simulate primitives in RSqueak"
-    "IMAGE_NAME"
-    aPrimitive = 121 ifTrue: [ ^self getSystemAttribute: 1].
-    "SNAPSHOT"
-    aPrimitive = 97 ifTrue: [ ^SystemTracer2 writeImage: Smalltalk imageName ].
-    "SNAPSHOT_EMBEDDED"
-    aPrimitive = 247 ifTrue: [ ^ SystemTracer2 writeImage: Smalltalk imageName. "TODO: WHAT'S THE DIFFERENCE TO 97?" ].
-    ^InterpreterProxy new primitiveFailFor: 255.
+SmalltalkImage>>simulatePrimitive: aPrimitive args: args 
+	"simulate primitives in RSqueak"
+	"IMAGE_NAME"
+	aPrimitive = 121
+		ifTrue: [^ self getSystemAttribute: 1].
+	"SNAPSHOT"
+	aPrimitive = 97
+		ifTrue: [Smalltalk
+				at: #SystemTracer2
+				ifPresent: [:st | ^ st writeImage: Smalltalk imageName]].
+	"SNAPSHOT_EMBEDDED"
+	aPrimitive = 247
+		ifTrue: [Smalltalk
+				at: #SystemTracer2
+				ifPresent: [:st | ^ st writeImage: Smalltalk imageName]].
+	^ InterpreterProxy new primitiveFailFor: 255
+
 ```
