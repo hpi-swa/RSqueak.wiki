@@ -5,7 +5,7 @@
 3. Run in interpreted mode with pypy: `PYTHONPATH=pypy:rsdl pypy targetrsqueak.py -t images/Squeak4.6-vmmaker.1.image`
 4. Set break point for interpreted mode: `import pdb; pdb.set_trace()`
 
-## Build GDB-debuggable binary
+## Build GDB-debuggable binary (unnecessary as of pypy@b5e4276e0872)
 1. Look for this line at the end of the build process: `[translation:info] written: /var/folders/c_/77lk4k657w5gzk7mfckmll6c0000gn/T/usession-default-129/testing_1/testing_1.c`
 2. Change Makefile and add flag `-arch i386` to `DEBUGFLAGS`
 3. Run `make clean` and `make debug -j8` (8 cores)
