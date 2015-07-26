@@ -1,58 +1,18 @@
-# Fixes
+Most of the changes are already in VMMaker trunk.
+
+# Not in VMMaker trunk (yet)
 
 ```smalltalk
-BalloonEngineSimulation>>loadPointShortAt: index from: intArray
-    "Load the short value from the given index in intArray"
-
-    | long |
-    long := intArray at: index // 2.
-    long isPoint
-        ifTrue: [^ (index bitAnd: 1) = 0
-            ifTrue: [ long x ]
-            ifFalse: [ long y]].
-    ^ ((index bitAnd: 1) = 0
-        ifTrue:[interpreterProxy halfWordHighInLong32: long]
-        ifFalse:[interpreterProxy halfWordLowInLong32: long])
-        signedIntFromShort
-```
-
-# Primitive Simulation
-
-```smalltalk
-BalloonEngine>>simulatePrimitive: aString args: args
-    | proxy bb |
-    "simulate primitives in RSqueak"
-    ^ Smalltalk at: #BalloonEngineSimulation ifPresent: [:be |
-        proxy := InterpreterProxy new.
-        proxy synthesizeStackFor: self with: args.
-        bb := be simulatorClass new.
-        bb setInterpreter: proxy.
-        bb initialiseModule.
-        "rendering state is loaded in the primitive implementations"
-        bb perform: aString asSymbol.
-        ^ proxy stackValue: 0]
-
-BitBlt>>simulatePrimitive: aString args: args
-	"simulate primitives in RSqueak"
-	aString = 'primitiveCopyBits' ifTrue: [ ^self copyBitsSimulated ].
-	aString = 'primitiveWarpBits' ifTrue: [ ^self warpBitsSimulated: (args at: 1) sourceMap: (args at: 2) ].
-	^InterpreterProxy new primitiveFailFor: 255.
-
 SmalltalkImage>>simulatePrimitive: aPrimitive args: args 
 	"simulate primitives in RSqueak"
-	"IMAGE_NAME"
-	aPrimitive = 121
-		ifTrue: [^ self getSystemAttribute: 1].
-	"SNAPSHOT"
-	aPrimitive = 97
-		ifTrue: [Smalltalk
-				at: #SystemTracer2
-				ifPresent: [:st | ^ st writeImage: Smalltalk imageName]].
-	"SNAPSHOT_EMBEDDED"
-	aPrimitive = 247
-		ifTrue: [Smalltalk
-				at: #SystemTracer2
-				ifPresent: [:st | ^ st writeImage: Smalltalk imageName]].
+	"SNAPSHOT or SNAPSHOT_EMBEDDED"
+	(aPrimitive = 97 or: [aPrimitive = 247])
+		ifTrue: [
+			Smalltalk at: #SystemTracer2 ifPresent: [:st |
+				^ [st writeImage: Smalltalk imageName]
+					on: Exception do: [:e |
+						"unfreeze the image! (although proceeding will cause a double-unfreeze)"
+						Smalltalk processStartUpList: false.
+						e signal]]].
 	^ InterpreterProxy new primitiveFailFor: 255
-
 ```
